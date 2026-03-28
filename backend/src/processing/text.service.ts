@@ -1,6 +1,6 @@
 import {Injectable} from "@nestjs/common";
 
-const pdfParse = require('pdf-parse');
+import {PDFParse} from 'pdf-parse';
 import {parse as csvParse} from 'csv-parse/sync';
 
 interface TextExtractionResult {
@@ -26,7 +26,8 @@ export class TextService {
     }
 
     private async extractPdf(buffer: Buffer): Promise<TextExtractionResult> {
-        const data = await pdfParse(buffer);
+        const parser = new PDFParse({data: buffer});
+        const data = await (parser.getText());
         return {
             content: this.removeNoise(data.text),
             format: 'pdf'
