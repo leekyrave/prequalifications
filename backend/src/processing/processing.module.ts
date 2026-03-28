@@ -1,7 +1,9 @@
-import { Module } from '@nestjs/common';
-import { ProcessingService } from './processing.service';
+import {Module} from '@nestjs/common';
+import {ProcessingService} from './processing.service';
+import {PiiService} from "./pii.service";
 
 @Module({
-  providers: [ProcessingService]
+    providers: [ProcessingService, PiiService],
 })
-export class ProcessingModule {}
+export class ProcessingModule {
+}
