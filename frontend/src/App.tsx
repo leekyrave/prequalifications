@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes,  Route } from 'react-router-dom'
+import { Routes,  Route } from 'react-router-dom'
 import UploadPage from './pages/UploadPage.tsx'
 import ResultPage from './pages/ResultPage.tsx'
 

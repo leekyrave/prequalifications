@@ -1,5 +1,3 @@
-import React from 'react';
-
 interface InputTextProps {
   id?: string;
   name?: string;
