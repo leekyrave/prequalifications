@@ -83,7 +83,7 @@ export function UploadPage() {
           )}
 
           <Button type="submit" disabled={loading || !file}>
-            {loading ? 'Загрузка...' : 'Submit'}
+            {loading ? 'Uploading...' : 'Submit'}
           </Button>
         </form>
       </Container>
