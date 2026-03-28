@@ -1,4 +1,4 @@
-import {Injectable, Logger} from '@nestjs/common';
+import { Injectable, Logger } from "@nestjs/common";
 
 interface RedactionResult {
     text: string;
@@ -10,27 +10,27 @@ export class PiiService {
     private readonly logger = new Logger(PiiService.name);
     private readonly patterns: { type: string; pattern: RegExp }[] = [
         {
-            type: 'email',
+            type: "email",
             pattern: /[\w.+-]+@[\w-]+\.[a-zA-Z]{2,}/g,
         },
         {
-            type: 'phone',
+            type: "phone",
             pattern: /(\+?\d{1,3}[\s-]?)?\(?\d{2,4}\)?[\s-]?\d{3,4}[\s-]?\d{3,4}/g,
         },
         {
-            type: 'ip',
+            type: "ip",
             pattern: /\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b/g,
         },
         {
-            type: 'secret',
+            type: "secret",
             pattern: /\b(sk|pk|api|token|key)[-_][a-zA-Z0-9]{16,}\b/gi,
         },
         {
-            type: 'card',
+            type: "card",
             pattern: /\b\d{4}[\s-]?\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/g,
         },
         {
-            type: 'pesel',
+            type: "pesel",
             pattern: /\b\d{11}\b/g,
         },
     ];
@@ -38,7 +38,7 @@ export class PiiService {
     public redact(input: string): RedactionResult {
         const found = new Set<string>();
         let text = input;
-        for (const {type, pattern} of this.patterns) {
+        for (const { type, pattern } of this.patterns) {
             const matches = text.match(pattern);
             if (matches) {
                 found.add(type);
@@ -48,7 +48,7 @@ export class PiiService {
 
         return {
             text,
-            found: Array.from(found)
-        }
+            found: Array.from(found),
+        };
     }
 }

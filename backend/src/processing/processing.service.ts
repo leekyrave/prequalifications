@@ -1,14 +1,9 @@
-import {Injectable, Logger} from '@nestjs/common';
-import {PiiService} from "./pii.service";
-import {TextService} from "./text.service";
-import {ImageService} from "./image.service";
-import {EnrichmentService} from "./enrichment.service";
-import {ValidationService} from "./validation.service";
-
-interface RedactionResult {
-    text: string;
-    found: string[];
-}
+import { Injectable, Logger } from "@nestjs/common";
+import { PiiService } from "./pii.service";
+import { TextService } from "./text.service";
+import { ImageService } from "./image.service";
+import { EnrichmentService } from "./enrichment.service";
+import { ValidationService } from "./validation.service";
 
 export interface ProcessedFile {
     source: {
@@ -33,18 +28,9 @@ export interface ProcessedFile {
     };
 }
 
-const TEXT_MIME_TYPES = new Set([
-    'application/pdf',
-    'text/plain',
-    'text/markdown',
-    'text/csv',
-]);
+const TEXT_MIME_TYPES = new Set(["application/pdf", "text/plain", "text/markdown", "text/csv"]);
 
-const IMAGE_MIME_TYPES = new Set([
-    'image/jpeg',
-    'image/png',
-    'image/svg+xml',
-]);
+const IMAGE_MIME_TYPES = new Set(["image/jpeg", "image/png", "image/svg+xml"]);
 
 @Injectable()
 export class ProcessingService {
@@ -55,9 +41,8 @@ export class ProcessingService {
         private readonly textService: TextService,
         private readonly imageService: ImageService,
         private readonly enrichmentService: EnrichmentService,
-        private readonly validationService: ValidationService,
-    ) {
-    }
+        private readonly validationService: ValidationService
+    ) {}
 
     async processFile(buffer: Buffer, originalName: string, size: number): Promise<ProcessedFile> {
         const validated = await this.validationService.validate(buffer, originalName, size);
@@ -73,12 +58,7 @@ export class ProcessingService {
         throw new Error(`Unhandled mime type: ${validated.mimeType}`);
     }
 
-    private async processText(
-        buffer: Buffer,
-        originalName: string,
-        validation: { detectedType: string; mimeType: string },
-        size: number,
-    ): Promise<ProcessedFile> {
+    private async processText(buffer: Buffer, originalName: string, validation: { detectedType: string; mimeType: string }, size: number): Promise<ProcessedFile> {
         const extracted = await this.textService.extract(buffer, validation.mimeType);
         const redacted = this.piiService.redact(extracted.content);
 
@@ -102,15 +82,20 @@ export class ProcessingService {
         };
     }
 
-    private async processImage(buffer: Buffer, originalName: string, validation: {
-        detectedType: string;
-        mimeType: string
-    }, size: number) {
+    private async processImage(
+        buffer: Buffer,
+        originalName: string,
+        validation: {
+            detectedType: string;
+            mimeType: string;
+        },
+        size: number
+    ) {
         const processed = await this.imageService.process(buffer, validation.mimeType);
 
         const enrichment = await this.enrichmentService.enrichImage(processed.buffer, originalName);
 
-        const content = processed.buffer.toString('base64');
+        const content = processed.buffer.toString("base64");
 
         return {
             source: {
