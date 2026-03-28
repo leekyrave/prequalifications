@@ -36,6 +36,7 @@ export class EnrichmentService {
                         {
                             text: `Analyze this document and respond ONLY with valid JSON, no markdown, no backticks.
 
+
 Required format:
 {
   "summary": "one sentence description of the document",
