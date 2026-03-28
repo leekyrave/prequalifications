@@ -10,4 +10,3 @@ import { ProcessingModule } from "../processing/processing.module";
     controllers: [UploadController],
 })
 export class UploadModule {}
-1;

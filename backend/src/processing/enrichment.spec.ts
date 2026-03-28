@@ -1,6 +1,6 @@
-import {Test, TestingModule} from "@nestjs/testing";
-import {ConfigModule} from "@nestjs/config";
-import {EnrichmentService} from "./enrichment.service";
+import { Test, TestingModule } from "@nestjs/testing";
+import { ConfigModule } from "@nestjs/config";
+import { EnrichmentService } from "./enrichment.service";
 import * as path from "path";
 
 describe("EnrichmentService", () => {
@@ -35,14 +35,14 @@ describe("EnrichmentService", () => {
       "keyEntities": ["Jest"]
     }`;
 
-        const result = (service as any).parseResponse({text: raw});
+        const result = (service as any).parseResponse({ text: raw });
 
         expect(result.summary).toBe("Test document");
         expect(result.topics).toContain("testing");
     });
 
     it("fallback when unvalid json", () => {
-        const result = (service as any).parseResponse({text: "not json"});
+        const result = (service as any).parseResponse({ text: "not json" });
 
         expect(result.summary).toBe("Unable to analyze content");
         expect(result.documentType).toBe("other");

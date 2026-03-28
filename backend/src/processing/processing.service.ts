@@ -5,11 +5,6 @@ import { ImageService } from "./image.service";
 import { EnrichmentService } from "./enrichment.service";
 import { ValidationService } from "./validation.service";
 
-interface RedactionResult {
-    text: string;
-    found: string[];
-}
-
 export interface ProcessedFile {
     source: {
         filename: string;
