@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
 
-const sharp = require("sharp");
-const sanitizeHtml = require("sanitize-html");
+import sharp from "sharp";
+import sanitizeHtml from "sanitize-html";
 
 interface ImageProcessingResult {
     buffer: Buffer;
@@ -26,16 +26,15 @@ export class ImageService {
     }
 
     private async processRaster(buffer: Buffer): Promise<ImageProcessingResult> {
-        const sharped = await sharp(buffer);
-        const meta = await sharped.metadata();
+        const image = sharp(buffer);
+        const meta = await image.metadata();
 
-        const processed = await sharped
+        const processed = await image
             .resize(1920, 1080, {
                 fit: "inside",
                 withoutEnlargement: true,
             })
             .toFormat("jpeg", { quality: 80 })
-            .withMetadata(false)
             .toBuffer();
         return {
             buffer: processed,

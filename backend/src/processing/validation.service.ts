@@ -24,7 +24,7 @@ const MAX_SIZE_BYTES = 25 * 1024 * 1024;
 
 @Injectable()
 export class ValidationService {
-    async validate(buffer: Buffer, originalFilename: string, size: number) {
+    async validate(buffer: Buffer, originalFilename: string, size: number): Promise<ValidationResult> {
         if (size > MAX_SIZE_BYTES) {
             throw new BadRequestException("File is too large");
         }
