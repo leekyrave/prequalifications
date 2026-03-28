@@ -1,37 +1,33 @@
-import { Test, TestingModule } from '@nestjs/testing';
-import { ConfigModule } from '@nestjs/config';
-import { EnrichmentService } from './enrichment.service';
-import * as path from 'path';
+import {Test, TestingModule} from "@nestjs/testing";
+import {ConfigModule} from "@nestjs/config";
+import {EnrichmentService} from "./enrichment.service";
+import * as path from "path";
 
-describe('EnrichmentService', () => {
-  let service: EnrichmentService;
+describe("EnrichmentService", () => {
+    let service: EnrichmentService;
 
-  beforeEach(async () => {
-    const module: TestingModule = await Test.createTestingModule({
-      imports: [
-        await ConfigModule.forRoot({
-          envFilePath: path.join(__dirname, '..', '..', '.env'),
-          isGlobal: true,
-        }),
-      ],
-      providers: [EnrichmentService],
-    }).compile();
+    beforeEach(async () => {
+        const module: TestingModule = await Test.createTestingModule({
+            imports: [
+                await ConfigModule.forRoot({
+                    envFilePath: path.join(__dirname, "..", "..", ".env"),
+                    isGlobal: true,
+                }),
+            ],
+            providers: [EnrichmentService],
+        }).compile();
 
-    service = module.get<EnrichmentService>(EnrichmentService);
-  });
+        service = module.get<EnrichmentService>(EnrichmentService);
+    });
 
-  it('returns fallback if api dropped', async () => {
-    jest
-      .spyOn(service['client'].models, 'generateContent')
-      .mockRejectedValue(new Error('Network error'));
+    it("returns fallback if api dropped", async () => {
+        jest.spyOn(service["client"].models, "generateContent").mockRejectedValue(new Error("Network error"));
 
-    await expect(
-      service.enrichText('test content', 'test.txt'),
-    ).rejects.toThrow();
-  });
+        await expect(service.enrichText("test content", "test.txt")).rejects.toThrow();
+    });
 
-  it('parse valid json', () => {
-    const raw = `{
+    it("parse valid json", () => {
+        const raw = `{
       "summary": "Test document",
       "documentType": "report",
       "language": "en",
@@ -39,22 +35,22 @@ describe('EnrichmentService', () => {
       "keyEntities": ["Jest"]
     }`;
 
-    const result = (service as any).parseResponse({ text: raw });
+        const result = (service as any).parseResponse({text: raw});
 
-    expect(result.summary).toBe('Test document');
-    expect(result.topics).toContain('testing');
-  });
+        expect(result.summary).toBe("Test document");
+        expect(result.topics).toContain("testing");
+    });
 
-  it('fallback when unvalid json', () => {
-    const result = (service as any).parseResponse({ text: 'not json' });
+    it("fallback when unvalid json", () => {
+        const result = (service as any).parseResponse({text: "not json"});
 
-    expect(result.summary).toBe('Unable to analyze content');
-    expect(result.documentType).toBe('other');
-  });
+        expect(result.summary).toBe("Unable to analyze content");
+        expect(result.documentType).toBe("other");
+    });
 
-  it('should return something', async () => {
-    const result = await service.enrichText(
-      `What is Lorem Ipsum?
+    it("should return something", async () => {
+        const result = await service.enrichText(
+            `What is Lorem Ipsum?
 Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
 
 Why do we use it?
@@ -68,8 +64,8 @@ The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for t
 
 Where can I get some?
 There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text. All the Lorem Ipsum generators on the Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet. It uses a dictionary of over 200 Latin words, combined with a handful of model sentence structures, to generate Lorem Ipsum which looks reasonable. The generated Lorem Ipsum is therefore always free from repetition, injected humour, or non-characteristic words etc.`,
-      'test.txt',
-    );
-    expect(result).toBeDefined();
-  }, 30_000);
+            "test.txt"
+        );
+        expect(result).toBeDefined();
+    }, 30_000);
 });

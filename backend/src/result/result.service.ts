@@ -1,10 +1,10 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
-import { ProcessedFile } from '../processing/processing.service';
-import { randomUUID } from 'node:crypto';
+import { Injectable, NotFoundException } from "@nestjs/common";
+import { ProcessedFile } from "../processing/processing.service";
+import { randomUUID } from "node:crypto";
 
 export interface StoredResult extends ProcessedFile {
-  id: string;
-  approvedAt: string | null;
+    id: string;
+    approvedAt: string | null;
 }
 
 /**
@@ -13,44 +13,44 @@ export interface StoredResult extends ProcessedFile {
  */
 @Injectable()
 export class ResultService {
-  private readonly store = new Map<string, StoredResult>();
+    private readonly store = new Map<string, StoredResult>();
 
-  create(data: ProcessedFile) {
-    const id = randomUUID();
-    const result: StoredResult = {
-      id,
-      ...data,
-      approvedAt: null,
-    };
-    this.store.set(id, result);
-    return result;
-  }
-
-  findById(id: string): StoredResult {
-    const result = this.store.get(id);
-    if (!result) {
-      throw new NotFoundException('Result not found');
+    create(data: ProcessedFile) {
+        const id = randomUUID();
+        const result: StoredResult = {
+            id,
+            ...data,
+            approvedAt: null,
+        };
+        this.store.set(id, result);
+        return result;
     }
-    return result;
-  }
 
-  update(id: string, data: Partial<ProcessedFile>): StoredResult {
-    const existing = this.findById(id);
-    const updated = { ...existing, ...data };
-    this.store.set(id, updated);
-    return updated;
-  }
+    findById(id: string): StoredResult {
+        const result = this.store.get(id);
+        if (!result) {
+            throw new NotFoundException("Result not found");
+        }
+        return result;
+    }
 
-  approve(id: string): StoredResult {
-    const result = this.findById(id);
-    result.approvedAt = new Date().toISOString();
-    return result;
-  }
+    update(id: string, data: Partial<ProcessedFile>): StoredResult {
+        const existing = this.findById(id);
+        const updated = { ...existing, ...data };
+        this.store.set(id, updated);
+        return updated;
+    }
 
-  remove(id: string): { success: boolean } {
-    const existing = this.findById(id);
-    return {
-      success: this.store.delete(existing.id),
-    };
-  }
+    approve(id: string): StoredResult {
+        const result = this.findById(id);
+        result.approvedAt = new Date().toISOString();
+        return result;
+    }
+
+    remove(id: string): { success: boolean } {
+        const existing = this.findById(id);
+        return {
+            success: this.store.delete(existing.id),
+        };
+    }
 }
