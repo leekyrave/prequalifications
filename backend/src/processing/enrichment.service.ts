@@ -16,7 +16,7 @@ export class EnrichmentService {
 
     constructor(private readonly configService: ConfigService) {
         this.client = new GoogleGenAI({
-            apiKey: configService.get<string>('ANTHROPIC_API_KEY'),
+            apiKey: configService.get<string>('GEMINI_API_KEY'),
         });
     }
 
