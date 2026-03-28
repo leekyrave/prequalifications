@@ -1,4 +1,4 @@
-import {Injectable, NotFoundException} from '@nestjs/common';
+import {Injectable, NotFoundException} from "@nestjs/common";
 import {ProcessedFile} from "../processing/processing.service";
 import {randomUUID} from "node:crypto";
 
@@ -15,11 +15,17 @@ export interface StoredResult extends ProcessedFile {
 export class ResultService {
     private readonly store = new Map<string, StoredResult>();
 
+    findAll(): StoredResult[] {
+        return Array.from(this.store.values());
+    }
+
     create(data: ProcessedFile) {
         const id = randomUUID();
         const result: StoredResult = {
-            id, ...data, approvedAt: null,
-        }
+            id,
+            ...data,
+            approvedAt: null,
+        };
         this.store.set(id, result);
         return result;
     }
@@ -27,7 +33,7 @@ export class ResultService {
     findById(id: string): StoredResult {
         const result = this.store.get(id);
         if (!result) {
-            throw new NotFoundException('Result not found');
+            throw new NotFoundException("Result not found");
         }
         return result;
     }
@@ -48,7 +54,7 @@ export class ResultService {
     remove(id: string): { success: boolean } {
         const existing = this.findById(id);
         return {
-            success: this.store.delete(existing.id)
+            success: this.store.delete(existing.id),
         };
     }
 }
