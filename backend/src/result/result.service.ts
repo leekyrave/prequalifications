@@ -1,4 +1,4 @@
-import {Injectable} from '@nestjs/common';
+import {Injectable, NotFoundException} from '@nestjs/common';
 import {ProcessedFile} from "../processing/processing.service";
 import {randomUUID} from "node:crypto";
 
@@ -6,6 +6,7 @@ export interface StoredResult extends ProcessedFile {
     id: string;
     approvedAt: string | null;
 }
+
 /**
  * This is a simple in-memory store for results.
  * In a real application, you would likely use a database + S3/GCS/Azure Blob Storage.
@@ -26,7 +27,7 @@ export class ResultService {
     findById(id: string): StoredResult {
         const result = this.store.get(id);
         if (!result) {
-            throw new Error('Result not found');
+            throw new NotFoundException('Result not found');
         }
         return result;
     }
@@ -42,5 +43,12 @@ export class ResultService {
         const result = this.findById(id);
         result.approvedAt = new Date().toISOString();
         return result;
+    }
+
+    remove(id: string): { success: boolean } {
+        const existing = this.findById(id);
+        return {
+            success: this.store.delete(existing.id)
+        };
     }
 }
