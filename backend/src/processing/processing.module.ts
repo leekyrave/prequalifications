@@ -7,6 +7,7 @@ import {EnrichmentService} from "./enrichment.service";
 
 @Module({
     providers: [ProcessingService, PiiService, TextService, ImageService, EnrichmentService],
+    exports: [ProcessingService],
 })
 export class ProcessingModule {
 }
