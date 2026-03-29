@@ -1,6 +1,6 @@
-import {Injectable, Logger} from "@nestjs/common";
-import {ConfigService} from "@nestjs/config";
-import {GenerateContentResponse, GoogleGenAI} from "@google/genai";
+import { Injectable, Logger } from "@nestjs/common";
+import { ConfigService } from "@nestjs/config";
+import { GenerateContentResponse, GoogleGenAI } from "@google/genai";
 
 export interface EnrichmentResult {
     summary: string;
@@ -55,6 +55,7 @@ ${content.slice(0, 3000)}`,
             });
             return this.parseResponse(response);
         } catch (error) {
+            // eslint-disable-next-line
             this.logger.error(`Error enriching text: ${error}`, error.message, error.stack);
         }
         return this.fallback();
@@ -97,8 +98,8 @@ Filename: ${filename}`,
                 ],
             });
             return this.parseResponse(response);
-
         } catch (error) {
+            // eslint-disable-next-line
             this.logger.error(`Error enriching image: ${error}`, error.message, error.stack);
         }
         return this.fallback();

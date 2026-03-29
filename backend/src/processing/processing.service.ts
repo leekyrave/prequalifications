@@ -4,6 +4,7 @@ import { TextService } from "./text.service";
 import { ImageService } from "./image.service";
 import { EnrichmentService } from "./enrichment.service";
 import { ValidationService } from "./validation.service";
+import { IMAGE_MIME_TYPES, TEXT_MIME_TYPES } from "../../../shared/constants";
 
 export interface ProcessedFile {
     source: {
@@ -27,10 +28,6 @@ export interface ProcessedFile {
         keyEntities: string[];
     };
 }
-
-const TEXT_MIME_TYPES = new Set(["application/pdf", "text/plain", "text/markdown", "text/csv"]);
-
-const IMAGE_MIME_TYPES = new Set(["image/jpeg", "image/png", "image/svg+xml"]);
 
 @Injectable()
 export class ProcessingService {
