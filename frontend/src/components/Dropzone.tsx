@@ -52,6 +52,7 @@ export function DropZone({ onFile, disabled = false }: Props) {
     onDrop,
     disabled,
     multiple: false,
+    accept: Object.fromEntries(ALLOWED_TYPES.map((type) => [type, []]))
   });
 
   const hasPreview = !!preview;
