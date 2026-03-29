@@ -9,6 +9,9 @@ RUN --mount=type=cache,target=/root/.npm \
 COPY shared/ /usr/src/shared/
 COPY frontend/ ./
 
+ARG VITE_API_BASE_URL
+ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
+
 RUN --mount=type=cache,target=/usr/src/app/node_modules/.vite \
     npm run build
 
