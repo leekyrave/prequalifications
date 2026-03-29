@@ -55,7 +55,7 @@ Upload → Validate → [Text: extract → redact PII → enrich]
 
 ---
 ### Swagger overview
-![img.png](img.png)
+![img.png](swagger.png)
 
 ### Notes
 

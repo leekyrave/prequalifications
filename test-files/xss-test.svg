@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <circle cx="100" cy="100" r="80" fill="#4f86f7" />
+  <text x="100" y="108" text-anchor="middle" fill="white" font-size="16">XSS Test</text>
+
+  <!-- XSS payloads — should be stripped by DOMPurify -->
+  <script>alert('xss')</script>
+  <image href="x" onerror="alert('onerror xss')" />
+  <a href="javascript:alert('href xss')"><text x="100" y="150" text-anchor="middle" fill="red" font-size="12">click me</text></a>
+</svg>

@@ -1,0 +1,17 @@
+Internal System Report — Q1 2025
+
+Prepared by: John Kowalski
+Contact: john.kowalski@company.com
+Phone: +48 123 456 789
+Server IP: 192.168.1.104
+
+Employee ID (PESEL): 92071314732
+
+Payment card on file: 4111 1111 1111 1111
+
+API credentials used in deployment:
+  api_key-aB3dEfGhIjKlMnOpQrStUv
+  sk-xYz1234567890abcdefghij
+
+Notes:
+All data above is fictional and used for testing PII redaction only.
