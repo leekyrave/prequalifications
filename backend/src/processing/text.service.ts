@@ -26,28 +26,36 @@ export class TextService {
     }
 
     private async extractPdf(buffer: Buffer): Promise<TextExtractionResult> {
-        const parser = new PDFParse({data: buffer});
-        const data = await parser.getText();
-        return {
-            content: this.removeNoise(data.text),
-            format: "pdf",
-        };
+        try {
+            const parser = new PDFParse({data: buffer});
+            const data = await parser.getText();
+            return {
+                content: this.removeNoise(data.text),
+                format: "pdf",
+            };
+        } catch (e) {
+            throw new BadRequestException("Invalid PDF file");
+        }
     }
 
     private async extractCsv(buffer: Buffer): Promise<TextExtractionResult> {
         const text = buffer.toString("utf-8");
         const delimiter = text.indexOf(";") > text.indexOf(",") ? ";" : ",";
-        const records = csvParse(buffer.toString("utf-8"), {
-            skip_empty_lines: true,
-            trim: true,
-            delimiter
-        });
+        try {
+            const records = csvParse(buffer.toString("utf-8"), {
+                skip_empty_lines: true,
+                trim: true,
+                delimiter
+            });
 
-        const sanitized = records.map((row) => row.map((cell) => this.sanitizeCsvCell(cell)));
+            const sanitized = records.map((row) => row.map((cell) => this.sanitizeCsvCell(cell)));
 
-        const content = sanitized.map((row) => row.join(" | ")).join("\n");
+            const content = sanitized.map((row) => row.join(" | ")).join("\n");
 
-        return {content, format: "csv"};
+            return {content, format: "csv"};
+        } catch (e) {
+            throw new BadRequestException("Invalid CSV file");
+        }
     }
 
     private async extractPlain(buffer: Buffer, format: "txt" | "md"): Promise<TextExtractionResult> {

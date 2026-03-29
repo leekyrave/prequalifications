@@ -122,7 +122,7 @@ Build a prototype of **The Data Refinery** – a secure and intelligent gateway 
 Teams must design and implement a solution addressing the following:
 
 ### 🔍 Validation & Selection  
-- Supported formats: **PDF, TXT, MD, mn** and **SVG, JPG, PNG**  
+- Supported formats: **PDF, TXT, MD, CSV** and **SVG, JPG, PNG**  
 - 🔐 **Input security:**  
   - detect fake file extensions  
   - prevent malicious payloads (e.g. scripts, XSS)  
