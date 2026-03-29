@@ -36,7 +36,7 @@ export class ValidationService {
         if (!detected) throw new BadRequestException("Unsupported file type");
 
         if (detected.mime !== expectedMimeType) {
-            throw new BadRequestException("File Type mismatch");
+            throw new BadRequestException(`File Type mismatch. Expected: ${expectedMimeType}, Detected: ${detected.mime}`);
         }
 
         return {

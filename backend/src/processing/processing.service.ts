@@ -44,12 +44,12 @@ export class ProcessingService {
     async processFile(buffer: Buffer, originalName: string, size: number): Promise<ProcessedFile> {
         const validated = await this.validationService.validate(buffer, originalName, size);
 
-        if (TEXT_MIME_TYPES.has(validated.mimeType)) {
-            return this.processText(buffer, originalName, validated, size);
-        }
-
         if (IMAGE_MIME_TYPES.has(validated.mimeType)) {
             return this.processImage(buffer, originalName, validated, size);
+        }
+
+        if (TEXT_MIME_TYPES.has(validated.mimeType)) {
+            return this.processText(buffer, originalName, validated, size);
         }
 
         throw new Error(`Unhandled mime type: ${validated.mimeType}`);

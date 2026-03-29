@@ -127,7 +127,14 @@ Teams must design and implement a solution addressing the following:
   - detect fake file extensions  
   - prevent malicious payloads (e.g. scripts, XSS)  
   - validate actual file types  
-
+PDF +
+TXT remember about address, and name, and date of birth
+MD +
+CSV +
+SVG +
+JPG+
+- 
++48790681815
 ---
 
 ### 🧼 Data Transformation & Hygiene  

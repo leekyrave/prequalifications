@@ -34,6 +34,8 @@ export class EnrichmentService {
                         parts: [
                             {
                                 text: `Analyze this document and respond ONLY with valid JSON, no markdown, no backticks.
+                                       If the documents looks like CSV or XLSX, DON'T create key entities for CSV/XLSX commands.
+                                       Examples of the commands: CMD, HYPERLINK, SUM, etc. 
 
 
 Required format:
