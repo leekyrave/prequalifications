@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
 
 import { Layout } from '../components/Layout';
 import { Container } from '../components/Container';
@@ -10,6 +9,7 @@ import { InputText } from '../components/InputTextComp';
 import { Button } from '../components/Button.tsx';
 import { DropZone } from '../components/Dropzone';
 import { ProgressBar } from '../components/Progressbar';
+import { uploadFile } from '../api/upload';
 
 export function UploadPage() {
   const navigate = useNavigate();
@@ -30,15 +30,9 @@ export function UploadPage() {
     try {
       const formData = new FormData();
       formData.append('file', file);
-      formData.append('upload_preset', 'hackaton-test-uploads');
-
-      const response = await axios.post('https://api.cloudinary.com/v1_1/dm6fpxskg/image/upload', formData, {
-        onUploadProgress: (e) => {
-          const percent = Math.round((e.loaded * 100) / (e.total ?? 1));
-          setProgress(percent);
-        },
-      });
-
+ 
+      const response = await uploadFile(formData, setProgress);
+ 
       const id = response.data?.id;
       navigate(`/result/${id}`);
     } catch (err: any) {
@@ -48,13 +42,13 @@ export function UploadPage() {
     } finally {
       setLoading(false);
     }
-  }
+}
 
   return (
     <Layout>
       <Container>
         <h1 className="text-6xl font-black text-center text-slate-900 mb-20">
-          Upload File
+          Convert file into JSON
         </h1>
 
         <form
@@ -62,17 +56,7 @@ export function UploadPage() {
           onSubmit={handleSubmit}
         >
           <FormRow>
-            <FormLabel htmlFor="email">Email</FormLabel>
-            <InputText id="email" name="email" type="email" />
-          </FormRow>
-
-          <FormRow>
-            <FormLabel htmlFor="message">Message</FormLabel>
-            <InputText id="message" name="message" type="text" />
-          </FormRow>
-
-          <FormRow>
-            <FormLabel htmlFor="image">File</FormLabel>
+            <FormLabel htmlFor="image">Pick or drag a file</FormLabel>
             <DropZone onFile={setFile} disabled={loading} />
           </FormRow>
 
