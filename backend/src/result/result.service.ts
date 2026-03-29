@@ -1,7 +1,7 @@
-import {Injectable, NotFoundException} from "@nestjs/common";
-import {ProcessedFile} from "../processing/processing.service";
-import {randomUUID} from "node:crypto";
-import {EnrichmentResultDto, UpdateResultDto} from "./dto/input/create.result.dto";
+import { Injectable, NotFoundException } from "@nestjs/common";
+import { ProcessedFile } from "../processing/processing.service";
+import { randomUUID } from "node:crypto";
+import { UpdateResultDto } from "./dto/input/create.result.dto";
 
 export interface StoredResult extends ProcessedFile {
     id: string;
@@ -29,6 +29,10 @@ export class ResultService {
         };
         this.store.set(id, result);
         return result;
+    }
+
+    createBulk(data: ProcessedFile[]) {
+        return data.map((item) => this.create(item));
     }
 
     findById(id: string): StoredResult {
