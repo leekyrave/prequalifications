@@ -10,57 +10,57 @@ Zbuduj prototyp systemu **The Data Refinery** – bezpiecznego i inteligentnego 
 Zespoły muszą zaprojektować i zaimplementować rozwiązanie odpowiadające na poniższe wyzwania:
 
 ### 🔍 Weryfikacja i selekcja  
-- Obsługiwane formaty: **PDF, TXT, MD, CSV** oraz **SVG, JPG, PNG**  
+- Obsługiwane formaty: **PDF, TXT, MD, CSV** oraz **SVG, JPG, PNG**   +
 - 🔐 **Bezpieczeństwo wejścia:**  
-  - wykrywanie fałszywych rozszerzeń plików  
-  - odporność na złośliwe payloady (np. skrypty, XSS)  
-  - walidacja rzeczywistego typu pliku  
+  - wykrywanie fałszywych rozszerzeń plików  +
+  - odporność na złośliwe payloady (np. skrypty, XSS)  +
+  - walidacja rzeczywistego typu pliku  +
 
 ---
 
 ### 🧼 Transformacja i higiena danych  
 
 #### 📝 Moduł tekstowy  
-- Automatyczna ekstrakcja treści  
-- Usuwanie szumu informacyjnego  
-- Redakcja danych wrażliwych (PII / sekrety)
+- Automatyczna ekstrakcja treści + 
+- Usuwanie szumu informacyjnego  +
+- Redakcja danych wrażliwych (PII / sekrety) +
 
 #### 🖼️ Moduł graficzny  
-- Normalizacja parametrów (format, rozmiar, jakość)  
-- Usuwanie ukrytych metadanych (EXIF itp.)
+- Normalizacja parametrów (format, rozmiar, jakość)  +
+- Usuwanie ukrytych metadanych (EXIF itp.) +
 
 #### 🧠 Kontekst  
-- Wzbogacenie danych o warstwę opisową (metadata enrichment) generowaną przez operatora  
+- Wzbogacenie danych o warstwę opisową (metadata enrichment) generowaną przez operatora (AI) +
 
 ---
 
 ### 🧩 Agregacja (Data Schema)  
-- Konsolidacja danych do jednego spójnego formatu **JSON**  
+- Konsolidacja danych do jednego spójnego formatu **JSON**  +
 - Zachowanie:
-  - identyfikowalności źródeł  
-  - relacji między obiektami  
+  - identyfikowalności źródeł  +
+  - relacji między obiektami  (?)
 
 ---
 
 ### 🖥️ Panel kontrolny (UI)  
 - Interfejs umożliwiający:  
-  - 🔎 inspekcję wyników  
-  - ✏️ edycję danych  
-  - ✅ zatwierdzenie przed eksportem  
+  - 🔎 inspekcję wyników  +
+  - ✏️ edycję danych  +
+  - ✅ zatwierdzenie przed eksportem + 
 
 ## 🏆 3. Kryteria oceny  
 
 - 🔐 **Bezpieczeństwo i walidacja**  
-  - skuteczność wykrywania manipulacji  
-  - odporność na ataki (np. XSS, payloady w plikach)
+  - skuteczność wykrywania manipulacji  +
+  - odporność na ataki (np. XSS, payloady w plikach) +
 
 - 🧼 **Jakość transformacji**  
-  - czy dane wyjściowe są faktycznie „czyste” i użyteczne  
+  - czy dane wyjściowe są faktycznie „czyste” i użyteczne  +
 
 - 🏗️ **Architektura rozwiązania**  
-  - czytelność kodu  
-  - obsługa błędów  
-  - jakość integracji API  
+  - czytelność kodu  (backend + frontend +-)
+  - obsługa błędów  (backend need to catch ai errors)
+  - jakość integracji API  (frontend +)
 
 ## 📦 4. Wymagane elementy zgłoszenia  
 
@@ -73,34 +73,34 @@ Projekt zostanie uznany za kompletny wyłącznie po dostarczeniu wszystkich poni
 - 🔄 **Pełny flow:** od uploadu pliku do finalnego JSON-a  
 - 🔍 **Before / After:** pokazanie transformacji danych  
 - 🛡️ **Test odporności:**  
-  - próba uploadu fałszywego pliku (np. `.exe` jako `.jpg`)  
-  - reakcja systemu na złośliwy content  
-- 🧩 **Omówienie JSON:** struktura i powiązania  
+  - próba uploadu fałszywego pliku (np. `.exe` jako `.jpg`)  +
+  - reakcja systemu na złośliwy content  (?)
+- 🧩 **Omówienie JSON:** struktura i powiązania  (+)
 
 ---
 
 ### 📄 II. Dokumentacja API (OpenAPI)  
-- Pełna specyfikacja w standardzie **OpenAPI / Swagger**  
+- Pełna specyfikacja w standardzie **OpenAPI / Swagger**  +
 
 ---
 
 ### 🧪 III. Dokumentacja techniczna i testy  
-- Architektura systemu  
-- Testy jednostkowe  
-- README z instrukcją  
+- Architektura systemu (need to write)  
+- Testy jednostkowe  +
+- README z instrukcją  (need to write)
 
-## 🐳 5. Nice to have: Konteneryzacja  
+## 🐳 5. Nice to have: Konteneryzacja   ++++++++++++++++++++++++++++++++++++++++++++++++
 ```bash
 docker-compose up
 ```
 
 ## 📌 6. Zasady oceny repozytorium (ważne!)
 
-- 📂 **Ocenie podlega wyłącznie gałąź `master`**
-- 🕒 **Wymagany jest widoczny postęp prac w commitach**
-  - commity powinny być dodawane na bieżąco w trakcie pracy
-  - unikać wrzucania całego projektu „na raz” tuż przed końcem
-- 🔍 Historia repozytorium będzie brana pod uwagę przy ocenie
+- 📂 **Ocenie podlega wyłącznie gałąź `master`** +
+- 🕒 **Wymagany jest widoczny postęp prac w commitach** +
+  - commity powinny być dodawane na bieżąco w trakcie pracy +
+  - unikać wrzucania całego projektu „na raz” tuż przed końcem +
+- 🔍 Historia repozytorium będzie brana pod uwagę przy ocenie +
 
 ---
 
