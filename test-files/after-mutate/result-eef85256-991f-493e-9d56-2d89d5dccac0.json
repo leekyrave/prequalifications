@@ -1,0 +1,40 @@
+{
+  "id": "eef85256-991f-493e-9d56-2d89d5dccac0",
+  "source": {
+    "filename": "pii-test.md",
+    "originalType": "text/markdown",
+    "detectedType": "text",
+    "size": 686
+  },
+  "processing": {
+    "piiRedacted": [
+      "email",
+      "phone",
+      "ip",
+      "secret"
+    ],
+    "noiseRemoved": true,
+    "exifStripped": false,
+    "svgSanitized": false
+  },
+  "content": "# Confidential Employee Record\n\n## Personal Details\n\n| Field | Value |\n|-------------|------------------------------|\n| Name | Anna Nowak |\n| Email | [EMAIL] |\n| Phone | [PHONE]-1 |\n| PESEL | [PHONE] |\n\n## Infrastructure\n\nPrimary database server: **[IP]**\nBackup server: **[IP]**\n\n## Payment\n\nReimbursement card: `[PHONE] 0366`\n\n## Secrets\n\nDeployment token: `[SECRET]`\nPrivate key: `[SECRET]`\n\n---\n\n*All data above is fictional and used for testing PII redaction only.*",
+  "enrichment": {
+    "summary": "This document is a confidential employee record containing personal details, infrastructure information, payment details, and secrets, all marked as fictional for PII redaction testing. 123123123",
+    "documentType": "report",
+    "language": "en",
+    "topics": [
+      "employee data",
+      "PII",
+      "confidential information",
+      "testing"
+    ],
+    "keyEntities": [
+      "Anna Nowak",
+      "[EMAIL]",
+      "[PHONE]",
+      "[IP]",
+      "[SECRET]"
+    ]
+  },
+  "approvedAt": "2026-03-29T19:07:38.892Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "2625dd46-e92c-4e47-a702-5784757a99e8",
+  "source": {
+    "filename": "pii-test.txt",
+    "originalType": "text/plain",
+    "detectedType": "text",
+    "size": 414
+  },
+  "processing": {
+    "piiRedacted": [
+      "email",
+      "phone",
+      "ip",
+      "secret"
+    ],
+    "noiseRemoved": true,
+    "exifStripped": false,
+    "svgSanitized": false
+  },
+  "content": "Internal System Report — Q1 2025\n\nPrepared by: John Kowalski\nContact: [EMAIL]\nPhone: [PHONE]\nServer IP: [IP]\n\nEmployee ID (PESEL): [PHONE]\n\nPayment card on file: [PHONE] 1111\n\nAPI credentials used in deployment:\n [SECRET]\n sk-xYz[PHONE]abcdefghij\n\nNotes:\nAll data above is fictional and used for testing PII redaction only.",
+  "enrichment": {
+    "summary": "This is an internal system report for Q1 2025, prepared by John Kowalski, containing fictional data for PII redaction testing.",
+    "documentType": "report",
+    "language": "en",
+    "topics": [
+      "system report",
+      "PII redaction",
+      "testing"
+    ],
+    "keyEntities": [
+      "John Kowalski",
+      "Internal System Report — Q1 2025"
+    ]
+  },
+  "approvedAt": "2026-03-29T19:08:09.276Z"
+}

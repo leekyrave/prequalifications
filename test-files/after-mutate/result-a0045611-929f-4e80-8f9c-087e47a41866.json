@@ -1,0 +1,30 @@
+{
+  "id": "a0045611-929f-4e80-8f9c-087e47a41866",
+  "source": {
+    "filename": "xss-test.svg",
+    "originalType": "image/svg+xml",
+    "detectedType": "text",
+    "size": 561
+  },
+  "processing": {
+    "piiRedacted": [],
+    "noiseRemoved": false,
+    "exifStripped": false,
+    "svgSanitized": true
+  },
+  "content": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCI+CiAgPGNpcmNsZSBjeD0iMTAwIiBjeT0iMTAwIiByPSI4MCIgZmlsbD0iIzRmODZmNyI+PC9jaXJjbGU+CiAgPHRleHQgeD0iMTAwIiB5PSIxMDgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjE2Ij5YU1MgVGVzdDwvdGV4dD4KCiAgCiAgCiAgPGltYWdlIGhyZWY9IngiPjwvaW1hZ2U+CiAgPGE+PHRleHQgeD0iMTAwIiB5PSIxNTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9InJlZCIgZm9udC1zaXplPSIxMiI+Y2xpY2sgbWU8L3RleHQ+PC9hPgo8L3N2Zz4K",
+  "enrichment": {
+    "summary": "A blue circle with the text \"XSS Test\" and \"click me\" inside.",
+    "documentType": "screenshot",
+    "language": "en",
+    "topics": [
+      "web security",
+      "testing"
+    ],
+    "keyEntities": [
+      "XSS Test",
+      "click me"
+    ]
+  },
+  "approvedAt": "2026-03-29T19:10:33.870Z"
+}

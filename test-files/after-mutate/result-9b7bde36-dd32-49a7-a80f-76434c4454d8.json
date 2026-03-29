@@ -1,0 +1,37 @@
+{
+  "id": "9b7bde36-dd32-49a7-a80f-76434c4454d8",
+  "source": {
+    "filename": "pdf-test.pdf",
+    "originalType": "application/pdf",
+    "detectedType": "text",
+    "size": 471911
+  },
+  "processing": {
+    "piiRedacted": [],
+    "noiseRemoved": true,
+    "exifStripped": false,
+    "svgSanitized": false
+  },
+  "content": "Zadanie 2\nTworzenie projektu aplikacji konsolowej prezentującego dane\nsystemowe\n1. Utworzenie projektu aplikacji konsolowej Zadanie2NazwiskoImie\n\n-- 1 of 7 --\n\n2. Dodanie kodu prezentującego dane o użytkowniku, dyskach i\nargumentach aplikacji podawanych w linii poleceń\na) Sprawdzenie wymaganych przestrzeni nazw i implementacja kodu aplikacji\n\n-- 2 of 7 --\n\nb) Dodanie argumentów aplikacji w projekcie: Właściwości projektu \\ Debuguj \\ Ogólne\nEfekt działania:\n3. Prezentacja informacji o zainstalowanym procesorze\na) Dodanie wymaganych przestrzeni nazw oraz pakietu System.Management za pomocą menedżera\nNuGet\n\n-- 3 of 7 --\n\nb) Implementacja kodu aplikacji – mechanizm działa tylko w systemie Windows\nEfekt działania:\n\n-- 4 of 7 --\n\n4. Zadanie do samodzielnego wykonania\na) Wyświetlenie informacji o zainstalowanym monitorze z użyciem parametru \"Win32_DesktopMonitor\":\nEfekt działania\n5. Dowolne własne modyfikacje niewpływające na główną część\nzadania\n6. Przesłanie własnego projektu do prowadzącego\nUwaga: Jeżeli nie wskazano w zadaniu Tytuł okna aplikacji w każdym przesłanym projekcie\npowinien zawierać oprócz nazwy okna nazwisko i imię studenta lub nazwisko i imię powinno być\nwyświetlane na konsoli.\n(Wykonanie opcji Kompilacja\\Kompiluj rozwiązanie powoduje wygenerowanie pliku .exe\nw podkatalogu bin)\nKontrola uruchamiania z pliku .exe w katalogu projektu w podkatalogu bin/Debug\nSpakowany folder zawierający wszystkie elementy projektu (pliki i podfoldery) z plikiem\nuruchomieniowym .exe.\nTechnologie_Zadanie2_Grupa_NazwiskoImie.zip\nPrzesłanie zadanie na platformę Moodle.\n\n-- 5 of 7 --\n\nQuiz\n1. Gdzie są przechowywane obiekty tworzone po użyciu słowa kluczowego new(...) ?\na. na stosie\nb. na stercie\nc. w zależności od wielkości\n2. Czym charakteryzuje się pętla foreach\na. iterowane są wszystkie elementy kolekcji\nb. iterowane są tylko wskazane elementy kolekcji\nc. iterowane są tylko elementy kolekcji z określonego zakresu\n3. Czy w pętli for można zmienić krok iteracji ?\na. nie, zawsze krok jest równy 1\nb. tak , można podawać dowolny krok za pomocą wartości liczbowej\nc. tak, można podać dowolny ale krok będący liczbą całkowitą\n4. Jak nazywa się podstawowy typ w języku C# ?\na. Object\nb. Class\nc. MainObject\n5. Co to jest zmienna referencyjna ?\na. typ zmiennej przechowywany na stosie\nb. typ zmiennej przechowywany na stercie\nc. typ zmiennej przechowywany w pamięci roboczej\n6. Gdzie są przechowywane parametry przekazywane do aplikacji ?\na. w tablicy string[] args w metodzie Start\nb. w tablicy string[] args w metodzie Main\nc. w zmiennej typu string arg w metodzie Main\n7. Czym charakteryzuje się zmienna statyczna ?\na. ma taką samą wartość dla wszystkich instancji klasy\nb. może mieć inną wartość dla wszystkich instancji klasy\nc. wartość jest stała i nie można jej zmienić\n8. Czym charakteryzuje się metoda statyczna ?\na. można ją wywoływać tylko z poziomu instancji klasy\nb. można ją wywoływać po utworzeniu przynajmniej jednej instancji klasy\nc. można ją wywoływać bez tworzenia instancji klasy\n9. Co oznacza zasięg składowej klasy private ?\na. można ją wywoływać tylko z poziomu klasy\nb. można ją wywoływać tylko z poziomu klasy i klas dziedziczących\nc. można ją z każdego miejsca ale tylko w aktualnym projekcie aplikacji\n10. Co oznacza skrót CIL ?\na. kod źródłowy aplikacji w języku C# dla środowiska .NET\nb. kod źródłowy aplikacji które można uruchamiać na platformie .NET\nc. wspólny, pośredni kod bajtowy dla pakietów aplikacji .NET\n11. Co oznacza skrót CIL ?\n\n-- 6 of 7 --\n\na. kod źródłowy aplikacji w języku C# dla środowiska .NET\nb. kod źródłowy aplikacji które można uruchamiać na platformie .NET\nc. wspólny, pośredni kod bajtowy dla pakietów aplikacji .NET\n\n-- 7 of 7 --",
+  "enrichment": {
+    "summary": "This document outlines Zadanie 2, a console application project for presenting system data, including user information, disks, command-line arguments, and processor details, with a quiz section on C# programming concepts.",
+    "documentType": "other",
+    "language": "pl",
+    "topics": [
+      "programming",
+      "console applications",
+      "system data",
+      "C#",
+      "Java"
+    ],
+    "keyEntities": [
+      "Zadanie 2",
+      "Aplikacja konsolowa",
+      "System.Management",
+      "Win32_DesktopMonitor",
+      "Moodle",
+      "C#"
+    ]
+  },
+  "approvedAt": "2026-03-29T19:05:41.297Z"
+}
