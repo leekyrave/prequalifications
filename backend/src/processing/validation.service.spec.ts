@@ -1,6 +1,7 @@
 import { BadRequestException } from "@nestjs/common";
 import { ValidationService } from "./validation.service";
 import { fileTypeFromBuffer } from "file-type";
+import {FILE_SIZE_LIMIT} from "../../../shared/constants";
 
 const mockFileType = fileTypeFromBuffer as jest.MockedFunction<typeof fileTypeFromBuffer>;
 
@@ -14,12 +15,12 @@ describe("ValidationService", () => {
 
     describe("size validation", () => {
         it("throws when file exceeds 25MB", async () => {
-            const oversized = 25 * 1024 * 1024 + 1;
+            const oversized = FILE_SIZE_LIMIT + 1;
             await expect(service.validate(Buffer.alloc(0), "file.txt", oversized)).rejects.toThrow(BadRequestException);
         });
 
         it("accepts file exactly at 25MB", async () => {
-            const maxSize = 25 * 1024 * 1024;
+            const maxSize = FILE_SIZE_LIMIT;
             const result = await service.validate(Buffer.from("x"), "file.txt", maxSize);
             expect(result.valid).toBe(true);
         });
