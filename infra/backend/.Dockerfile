@@ -1,6 +1,6 @@
 FROM node:22-slim AS deps
 
-WORKDIR /usr/src/app
+WORKDIR /usr/src/backend
 
 COPY backend/package*.json ./
 
@@ -11,9 +11,9 @@ RUN --mount=type=cache,target=/root/.npm \
 # Stage: Development
 FROM node:22-slim AS dev
 
-WORKDIR /usr/src/app
+WORKDIR /usr/src/backend
 
-COPY --from=deps /usr/src/app/node_modules ./node_modules
+COPY --from=deps /usr/src/backend/node_modules ./node_modules
 COPY backend/package*.json ./
 COPY shared/ /usr/src/shared/
 COPY backend/ ./
@@ -22,9 +22,9 @@ COPY backend/ ./
 # Stage: Builder
 FROM node:22-slim AS builder
 
-WORKDIR /usr/src/app
+WORKDIR /usr/src/backend
 
-COPY --from=deps /usr/src/app/node_modules ./node_modules
+COPY --from=deps /usr/src/backend/node_modules ./node_modules
 COPY shared/ /usr/src/shared/
 COPY backend/ ./
 
@@ -34,11 +34,11 @@ RUN npm run build
 # Stage: Production
 FROM node:22-slim AS production
 
-WORKDIR /usr/src/app
+WORKDIR /usr/src/backend
 
-COPY --from=builder /usr/src/app/dist ./dist
-COPY --from=builder /usr/src/app/package*.json ./
+COPY --from=builder /usr/src/backend/dist ./dist
+COPY --from=builder /usr/src/backend/package*.json ./
 
 RUN npm ci --omit=dev
 
-CMD [ "node", "dist/main.js" ]
+CMD ["node", "dist/backend/src/main.js"]
