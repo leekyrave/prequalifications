@@ -5,7 +5,6 @@ import { Layout } from '../components/Layout';
 import { Container } from '../components/Container';
 import { FormRow } from '../components/FormRow';
 import { FormLabel } from '../components/FormLabel';
-import { InputText } from '../components/InputTextComp';
 import { Button } from '../components/Button.tsx';
 import { DropZone } from '../components/Dropzone';
 import { ProgressBar } from '../components/Progressbar';

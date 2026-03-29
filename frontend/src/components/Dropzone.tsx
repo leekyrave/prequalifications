@@ -2,18 +2,7 @@ import {useCallback, useState} from 'react';
 import {useDropzone} from 'react-dropzone';
 import {LuUpload} from "react-icons/lu";
 import {MdError} from "react-icons/md";
-import {FILE_SIZE_LIMIT} from "../../../shared/constants.ts";
-
-
-const ALLOWED_TYPES = [
-    'application/pdf',
-    'text/plain',
-    'text/csv',
-    'text/markdown',
-    'image/jpeg',
-    'image/png',
-    'image/svg+xml',
-];
+import {ALLOWED_TYPES, FILE_SIZE_LIMIT} from "../../../shared/constants.ts";
 
 export function validateFile(file: File): string | null {
     if (!ALLOWED_TYPES.includes(file.type)) {
