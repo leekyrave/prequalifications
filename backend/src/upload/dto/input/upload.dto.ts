@@ -6,6 +6,6 @@ export class UploadFileDto {
 }
 
 export class UploadBulkFileDto {
-    @ApiProperty({type: 'array', items: {format: 'binary', type: 'string'}})
+    @ApiProperty({type: 'array', items: { format: 'binary', type: 'string' }})
     files: Express.Multer.File[];
 }
