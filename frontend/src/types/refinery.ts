@@ -1,4 +1,4 @@
-// Actual response structure from the backend
+// response structure from the backend
 export interface ProcessingResult {
   id: string;
 

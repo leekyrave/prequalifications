@@ -9,7 +9,7 @@ export function FormLabel({ children, htmlFor }: FormLabelProps) {
   return (
     <label
       htmlFor={htmlFor}
-      className="text-sm font-semibold text-slate-700"
+      className="font-medium text-2xl font-weight-bold text-slate-700"
     >
       {children}
     </label>
