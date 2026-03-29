@@ -2,7 +2,7 @@ FROM node:22-slim AS deps
 
 WORKDIR /usr/src/app
 
-COPY package*.json ./
+COPY backend/package*.json ./
 
 RUN --mount=type=cache,target=/root/.npm \
     npm ci --prefer-offline
@@ -14,8 +14,9 @@ FROM node:22-slim AS dev
 WORKDIR /usr/src/app
 
 COPY --from=deps /usr/src/app/node_modules ./node_modules
-COPY package*.json ./
-COPY . .
+COPY backend/package*.json ./
+COPY shared/ /usr/src/shared/
+COPY backend/ ./
 
 
 # Stage: Builder
@@ -24,7 +25,8 @@ FROM node:22-slim AS builder
 WORKDIR /usr/src/app
 
 COPY --from=deps /usr/src/app/node_modules ./node_modules
-COPY . .
+COPY shared/ /usr/src/shared/
+COPY backend/ ./
 
 RUN npm run build
 
