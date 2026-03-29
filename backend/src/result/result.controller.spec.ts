@@ -1,7 +1,7 @@
-import { Test, TestingModule } from "@nestjs/testing";
-import { NotFoundException } from "@nestjs/common";
-import { ResultController } from "./result.controller";
-import { ResultService } from "./result.service";
+import {Test, TestingModule} from "@nestjs/testing";
+import {NotFoundException} from "@nestjs/common";
+import {ResultController} from "./result.controller";
+import {ResultService} from "./result.service";
 
 const mockStoredResult = {
     id: "uuid-1",
@@ -40,7 +40,7 @@ describe("ResultController", () => {
     beforeEach(async () => {
         const module: TestingModule = await Test.createTestingModule({
             controllers: [ResultController],
-            providers: [{ provide: ResultService, useValue: mockResultService }],
+            providers: [{provide: ResultService, useValue: mockResultService}],
         }).compile();
 
         controller = module.get<ResultController>(ResultController);
@@ -52,32 +52,32 @@ describe("ResultController", () => {
     });
 
     describe("approve", () => {
-        it("returns approved result", () => {
+        it("returns approved result", async () => {
             const approved = {
                 ...mockStoredResult,
                 approvedAt: new Date().toISOString(),
             };
             mockResultService.approve.mockReturnValue(approved);
 
-            const result = controller.approve("uuid-1", { approvedAt: "" });
+            const result = await controller.approve("uuid-1");
             expect(mockResultService.approve).toHaveBeenCalledWith("uuid-1");
             expect(result.approvedAt).not.toBeNull();
         });
 
-        it("propagates NotFoundException from service", () => {
+        it("propagates NotFoundException from service", async () => {
             mockResultService.approve.mockImplementation(() => {
                 throw new NotFoundException();
             });
-            expect(() => controller.approve("bad-id", { approvedAt: "" })).toThrow(NotFoundException);
+            await expect(controller.approve("bad-id")).rejects.toThrow(NotFoundException);
         });
     });
 
     describe("update", () => {
-        it("returns updated result", () => {
-            const updated = { ...mockStoredResult, content: "updated" };
+        it("returns updated result", async () => {
+            const updated = {...mockStoredResult, content: "updated"};
             mockResultService.update.mockReturnValue(updated);
 
-            const result = controller.update("uuid-1", { content: "updated" });
+            const result = await controller.update("uuid-1", {content: "updated"});
             expect(mockResultService.update).toHaveBeenCalledWith("uuid-1", {
                 content: "updated",
             });
@@ -86,17 +86,17 @@ describe("ResultController", () => {
     });
 
     describe("remove", () => {
-        it("returns success response", () => {
-            mockResultService.remove.mockReturnValue({ success: true });
-            const result = controller.remove("uuid-1");
+        it("returns success response", async () => {
+            mockResultService.remove.mockReturnValue({success: true});
+            const result = await controller.remove("uuid-1");
             expect(result.success).toBe(true);
         });
 
-        it("propagates NotFoundException from service", () => {
+        it("propagates NotFoundException from service", async () => {
             mockResultService.remove.mockImplementation(() => {
                 throw new NotFoundException();
             });
-            expect(() => controller.remove("bad-id")).toThrow(NotFoundException);
+            await expect(controller.remove("bad-id")).rejects.toThrow(NotFoundException);
         });
     });
 });
