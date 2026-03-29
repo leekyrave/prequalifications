@@ -1,6 +1,6 @@
-import { Injectable } from "@nestjs/common";
-import { ConfigService } from "@nestjs/config";
-import { GenerateContentResponse, GoogleGenAI } from "@google/genai";
+import {Injectable, Logger} from "@nestjs/common";
+import {ConfigService} from "@nestjs/config";
+import {GenerateContentResponse, GoogleGenAI} from "@google/genai";
 
 export interface EnrichmentResult {
     summary: string;
@@ -13,6 +13,7 @@ export interface EnrichmentResult {
 @Injectable()
 export class EnrichmentService {
     private readonly client: GoogleGenAI;
+    private readonly logger: Logger = new Logger(EnrichmentService.name);
 
     constructor(private readonly configService: ConfigService) {
         this.client = new GoogleGenAI({
@@ -21,17 +22,18 @@ export class EnrichmentService {
     }
 
     async enrichText(content: string, filename: string): Promise<EnrichmentResult> {
-        const response = await this.client.models.generateContent({
-            model: "gemini-2.5-flash-lite",
-            config: {
-                maxOutputTokens: 500,
-            },
-            contents: [
-                {
-                    role: "user",
-                    parts: [
-                        {
-                            text: `Analyze this document and respond ONLY with valid JSON, no markdown, no backticks.
+        try {
+            const response = await this.client.models.generateContent({
+                model: "gemini-2.5-flash-lite",
+                config: {
+                    maxOutputTokens: 500,
+                },
+                contents: [
+                    {
+                        role: "user",
+                        parts: [
+                            {
+                                text: `Analyze this document and respond ONLY with valid JSON, no markdown, no backticks.
 
 
 Required format:
@@ -46,35 +48,38 @@ Required format:
 Filename: ${filename}
 Content:
 ${content.slice(0, 3000)}`,
-                        },
-                    ],
-                },
-            ],
-        });
-
-        return this.parseResponse(response);
+                            },
+                        ],
+                    },
+                ],
+            });
+            return this.parseResponse(response);
+        } catch (error) {
+            this.logger.error(`Error enriching text: ${error}`, error.message, error.stack);
+        }
+        return this.fallback();
     }
 
     async enrichImage(imageBuffer: Buffer, filename: string): Promise<EnrichmentResult> {
         const base64 = imageBuffer.toString("base64");
-
-        const response = await this.client.models.generateContent({
-            model: "gemini-2.5-flash-lite",
-            config: {
-                maxOutputTokens: 500,
-            },
-            contents: [
-                {
-                    role: "user",
-                    parts: [
-                        {
-                            inlineData: {
-                                mimeType: "image/jpeg",
-                                data: base64,
+        try {
+            const response = await this.client.models.generateContent({
+                model: "gemini-2.5-flash-lite",
+                config: {
+                    maxOutputTokens: 500,
+                },
+                contents: [
+                    {
+                        role: "user",
+                        parts: [
+                            {
+                                inlineData: {
+                                    mimeType: "image/jpeg",
+                                    data: base64,
+                                },
                             },
-                        },
-                        {
-                            text: `Analyze this image and respond ONLY with valid JSON, no markdown, no backticks.
+                            {
+                                text: `Analyze this image and respond ONLY with valid JSON, no markdown, no backticks.
 
 Required format:
 {
@@ -86,12 +91,17 @@ Required format:
 }
 
 Filename: ${filename}`,
-                        },
-                    ],
-                },
-            ],
-        });
-        return this.parseResponse(response);
+                            },
+                        ],
+                    },
+                ],
+            });
+            return this.parseResponse(response);
+
+        } catch (error) {
+            this.logger.error(`Error enriching image: ${error}`, error.message, error.stack);
+        }
+        return this.fallback();
     }
 
     private parseResponse(response: GenerateContentResponse): EnrichmentResult {
@@ -111,7 +121,7 @@ Filename: ${filename}`,
 
     private fallback(): EnrichmentResult {
         return {
-            summary: "Unable to analyze content",
+            summary: "An error occurred while analyzing the document. Please try again later.",
             documentType: "other",
             language: "other",
             topics: [],
