@@ -1,6 +1,6 @@
-import {BadRequestException, Injectable} from "@nestjs/common";
-import {fileTypeFromBuffer} from "file-type";
-import {FILE_SIZE_LIMIT} from "../../../shared/constants";
+import { BadRequestException, Injectable } from "@nestjs/common";
+import { fileTypeFromBuffer } from "file-type";
+import { FILE_SIZE_LIMIT } from "../../../shared/constants";
 
 interface ValidationResult {
     valid: boolean;
