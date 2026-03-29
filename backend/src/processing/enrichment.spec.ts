@@ -10,7 +10,7 @@ describe("EnrichmentService", () => {
         const module: TestingModule = await Test.createTestingModule({
             imports: [
                 await ConfigModule.forRoot({
-                    envFilePath: path.join(__dirname, "..", "..", ".env"),
+                    envFilePath: path.join(process.cwd(), ".env"),
                     isGlobal: true,
                 }),
             ],
