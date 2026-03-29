@@ -1,31 +1,33 @@
-import { useCallback, useState } from 'react';
-import { useDropzone } from 'react-dropzone';
-import { LuUpload } from "react-icons/lu";
-import { MdError } from "react-icons/md";
+import {useCallback, useState} from 'react';
+import {useDropzone} from 'react-dropzone';
+import {LuUpload} from "react-icons/lu";
+import {MdError} from "react-icons/md";
+import {FILE_SIZE_LIMIT} from "../../../shared/constants.ts";
+
 
 const ALLOWED_TYPES = [
-  'application/pdf',
-  'text/plain',
-  'text/csv',
-  'text/markdown',
-  'image/jpeg',
-  'image/png',
-  'image/svg+xml',
+    'application/pdf',
+    'text/plain',
+    'text/csv',
+    'text/markdown',
+    'image/jpeg',
+    'image/png',
+    'image/svg+xml',
 ];
 
 export function validateFile(file: File): string | null {
-  if (!ALLOWED_TYPES.includes(file.type)) {
-    return `Invalid file type: ${file.type || 'unknown'}. Allowed: PDF, TXT, CSV, MD, JPEG, PNG, SVG.`;
-  }
-  if (file.size > 10 * 1024 * 1024) {
-    return 'File is too large. Maximum — 10MB.';
-  }
-  return null;
+    if (!ALLOWED_TYPES.includes(file.type)) {
+        return `Invalid file type: ${file.type || 'unknown'}. Allowed: PDF, TXT, CSV, MD, JPEG, PNG, SVG.`;
+    }
+    if (file.size > FILE_SIZE_LIMIT) {
+        return `File is too large. Maximum — ${FILE_SIZE_LIMIT / 1024 / 1024}MB.`;
+    }
+    return null;
 }
 
 interface Props {
-  onFile: (file: File) => void;
-  disabled?: boolean;
+    onFile: (file: File) => void;
+    disabled?: boolean;
 }
 
 export function DropZone({ onFile, disabled = false }: Props) {
@@ -95,7 +97,7 @@ export function DropZone({ onFile, disabled = false }: Props) {
             <div className="absolute inset-0 bg-black/40" />
           </>
         )}
-        
+
         <div className="relative z-10">
           <div className="flex justify-center mb-3">
             <LuUpload

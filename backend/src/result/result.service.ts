@@ -1,6 +1,7 @@
 import {Injectable, NotFoundException} from "@nestjs/common";
 import {ProcessedFile} from "../processing/processing.service";
 import {randomUUID} from "node:crypto";
+import {EnrichmentResultDto, UpdateResultDto} from "./dto/input/create.result.dto";
 
 export interface StoredResult extends ProcessedFile {
     id: string;
@@ -38,9 +39,9 @@ export class ResultService {
         return result;
     }
 
-    update(id: string, data: Partial<ProcessedFile>): StoredResult {
+    update(id: string, data: UpdateResultDto): StoredResult {
         const existing = this.findById(id);
-        const updated = {...existing, ...data};
+        const updated = Object.assign(existing, data);
         this.store.set(id, updated);
         return updated;
     }
