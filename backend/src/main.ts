@@ -1,7 +1,8 @@
-import { NestFactory } from "@nestjs/core";
-import { AppModule } from "./app.module";
-import { ValidationPipe } from "@nestjs/common";
-import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
+import {NestFactory} from "@nestjs/core";
+import {AppModule} from "./app.module";
+import {ValidationPipe} from "@nestjs/common";
+import {DocumentBuilder, SwaggerModule} from "@nestjs/swagger";
+import expressBasicAuth from "express-basic-auth";
 import helmet from "helmet";
 
 async function bootstrap() {
@@ -10,11 +11,11 @@ async function bootstrap() {
     app.setGlobalPrefix("api");
     app.use(helmet());
     app.enableCors({
-    origin: [
-        process.env.CORS_URLS,
-        'http://localhost:5173',
-        'http://localhost',
-        'http://localhost:80',
+        origin: [
+            process.env.CORS_URLS,
+            'http://localhost:5173',
+            'http://localhost',
+            'http://localhost:80',
         ],
     });
 
@@ -24,6 +25,13 @@ async function bootstrap() {
             transform: true,
         })
     );
+
+    app.use(['/api/docs'], expressBasicAuth({
+        challenge: true,
+        users: {
+            [process.env.SWAGGER_USER as string]: process.env.SWAGGER_PASSWORD as string,
+        },
+    }));
 
     const config = new DocumentBuilder().setTitle("SkyfiStack").setDescription("The SkyfiStack API description").setVersion("1.0").build();
     const document = SwaggerModule.createDocument(app, config);
