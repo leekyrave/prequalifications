@@ -19,5 +19,5 @@ export const ALLOWED_EXTENSIONS = new Map<string, string>([
     ["jpg", "image/jpeg"],
     ["png", "image/png"],
 ]);
-export const TEXT_MIME_TYPES = new Set(["text/plain", "text/markdown", "text/csv", "image/svg+xml"]);
+export const TEXT_MIME_TYPES = new Set(["application/pdf", "text/plain", "text/markdown", "text/csv", "image/svg+xml"]);
 export const IMAGE_MIME_TYPES = new Set(["image/jpeg", "image/png", "image/svg+xml"]);

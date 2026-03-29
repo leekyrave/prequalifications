@@ -1,7 +1,7 @@
-import { Injectable } from "@nestjs/common";
+import {BadRequestException, Injectable} from "@nestjs/common";
 
-import { PDFParse } from "pdf-parse";
-import { parse as csvParse } from "csv-parse/sync";
+import {PDFParse} from "pdf-parse";
+import {parse as csvParse} from "csv-parse/sync";
 
 interface TextExtractionResult {
     content: string;
@@ -21,12 +21,12 @@ export class TextService {
             case "text/markdown":
                 return this.extractPlain(buffer, "md");
             default:
-                throw new Error(`Unsupported text type: ${mimeType}`);
+                throw new BadRequestException(`Unsupported text type: ${mimeType}`);
         }
     }
 
     private async extractPdf(buffer: Buffer): Promise<TextExtractionResult> {
-        const parser = new PDFParse({ data: buffer });
+        const parser = new PDFParse({data: buffer});
         const data = await parser.getText();
         return {
             content: this.removeNoise(data.text),
@@ -35,16 +35,19 @@ export class TextService {
     }
 
     private async extractCsv(buffer: Buffer): Promise<TextExtractionResult> {
+        const text = buffer.toString("utf-8");
+        const delimiter = text.indexOf(";") > text.indexOf(",") ? ";" : ",";
         const records = csvParse(buffer.toString("utf-8"), {
             skip_empty_lines: true,
             trim: true,
+            delimiter
         });
 
         const sanitized = records.map((row) => row.map((cell) => this.sanitizeCsvCell(cell)));
 
         const content = sanitized.map((row) => row.join(" | ")).join("\n");
 
-        return { content, format: "csv" };
+        return {content, format: "csv"};
     }
 
     private async extractPlain(buffer: Buffer, format: "txt" | "md"): Promise<TextExtractionResult> {
