@@ -8,7 +8,7 @@ import { ProcessingModule } from "./processing/processing.module";
 @Module({
     imports: [
         ConfigModule.forRoot({
-            envFilePath: path.join(__dirname, "..", ".env"),
+            envFilePath: path.join(process.cwd(), ".env"),
             isGlobal: true,
         }),
         UploadModule,

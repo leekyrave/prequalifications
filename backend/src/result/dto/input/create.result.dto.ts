@@ -1,6 +1,6 @@
-import {ApiProperty, ApiPropertyOptional} from "@nestjs/swagger";
-import {IsOptional, IsString, ValidateNested} from "class-validator";
-import {Type} from "class-transformer"
+import { ApiPropertyOptional } from "@nestjs/swagger";
+import { IsOptional, IsString, ValidateNested } from "class-validator";
+import { Type } from "class-transformer";
 
 export class EnrichmentResultDto {
     @ApiPropertyOptional()
@@ -20,12 +20,12 @@ export class EnrichmentResultDto {
 
     @ApiPropertyOptional()
     @IsOptional()
-    @IsString({each: true})
+    @IsString({ each: true })
     topics?: string[];
 
     @ApiPropertyOptional()
     @IsOptional()
-    @IsString({each: true})
+    @IsString({ each: true })
     keyEntities?: string[];
 }
 

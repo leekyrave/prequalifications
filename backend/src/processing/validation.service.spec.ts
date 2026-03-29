@@ -1,7 +1,7 @@
 import { BadRequestException } from "@nestjs/common";
 import { ValidationService } from "./validation.service";
 import { fileTypeFromBuffer } from "file-type";
-import {FILE_SIZE_LIMIT} from "../../../shared/constants";
+import { FILE_SIZE_LIMIT } from "../../../shared/constants";
 
 const mockFileType = fileTypeFromBuffer as jest.MockedFunction<typeof fileTypeFromBuffer>;
 
