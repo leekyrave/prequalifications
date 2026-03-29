@@ -7,7 +7,11 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "compose:up": "docker-compose -f ../docker-compose.yml up -d",
+    "compose:up-rebuild": "docker-compose -f ../docker-compose.yml up -d --build",
+    "compose:down": "docker-compose -f ../docker-compose.yml down",
+    "compose:restart": "npm run compose:down && npm run compose:up"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.2",
