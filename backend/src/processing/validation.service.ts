@@ -1,25 +1,12 @@
 import { BadRequestException, Injectable } from "@nestjs/common";
 import { fileTypeFromBuffer } from "file-type";
-import { FILE_SIZE_LIMIT } from "../../../shared/constants";
+import { ALLOWED_EXTENSIONS, FILE_SIZE_LIMIT, TEXT_MIME_TYPES } from "../../../shared/constants";
 
 interface ValidationResult {
     valid: boolean;
     detectedType: string;
     mimeType: string;
 }
-
-const ALLOWED_EXTENSIONS = new Map<string, string>([
-    ["pdf", "application/pdf"],
-    ["txt", "text/plain"],
-    ["md", "text/markdown"],
-    ["csv", "text/csv"],
-    ["svg", "image/svg+xml"],
-    ["jpeg", "image/jpeg"],
-    ["jpg", "image/jpeg"],
-    ["png", "image/png"],
-]);
-
-const TEXT_MIME_TYPES = new Set(["text/plain", "text/markdown", "text/csv", "image/svg+xml"]);
 
 const MAX_SIZE_BYTES = FILE_SIZE_LIMIT;
 

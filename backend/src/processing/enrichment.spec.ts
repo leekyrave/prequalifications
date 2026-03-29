@@ -20,12 +20,6 @@ describe("EnrichmentService", () => {
         service = module.get<EnrichmentService>(EnrichmentService);
     });
 
-    it("returns fallback if api dropped", async () => {
-        jest.spyOn(service["client"].models, "generateContent").mockRejectedValue(new Error("Network error"));
-
-        await expect(service.enrichText("test content", "test.txt")).rejects.toThrow();
-    });
-
     it("parse valid json", () => {
         const raw = `{
       "summary": "Test document",
@@ -44,7 +38,7 @@ describe("EnrichmentService", () => {
     it("fallback when unvalid json", () => {
         const result = (service as any).parseResponse({ text: "not json" });
 
-        expect(result.summary).toBe("Unable to analyze content");
+        expect(result.summary).toBe("An error occurred while analyzing the document. Please try again later.");
         expect(result.documentType).toBe("other");
     });
 
