@@ -31,6 +31,10 @@ export class ResultService {
         return result;
     }
 
+    createBulk(data: ProcessedFile[]) {
+        return data.map(item => this.create(item));
+    }
+
     findById(id: string): StoredResult {
         const result = this.store.get(id);
         if (!result) {
