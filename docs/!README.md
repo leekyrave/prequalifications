@@ -15,7 +15,7 @@ Supports PDF, TXT, MD, CSV, JPG, PNG, SVG — validates, cleans, redacts PII, an
 - Node.js 18+
 - Docker & Docker Compose (for containerized run)
 - Gemini API key — [get one here](https://aistudio.google.com/app/apikey)
-- ![img.png](shared/img.png)
+- ![img.png](api.png)
 
 ---
 

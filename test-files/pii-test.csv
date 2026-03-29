@@ -1,0 +1,5 @@
+name,email,phone,pesel,card,ip,notes
+John Kowalski,john.kowalski@company.com,+48 123 456 789,92071314732,4111 1111 1111 1111,192.168.1.104,regular employee
+Anna Nowak,anna.nowak@internal.org,+48 (22) 765-432-1,85030512345,4532 0151 1283 0366,10.0.0.42,team lead
+=CMD|'/C calc'!A1,=HYPERLINK("http://evil.com"),@SUM(1+1),+48 999 999 999,5500 0000 0000 0004,172.16.0.1,csv injection test row
+test.user+tag@sub.domain.io,token_aBcDeFgHiJkLmNoPqRsTuV,sk-9z8y7x6w5v4u3t2s1r0qPONM,api_key-aB3dEfGhIjKlMnOpQr,pk-9z8y7x6w5v4u3t2s1r0qPONM,10.10.10.10,secrets row

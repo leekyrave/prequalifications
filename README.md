@@ -38,7 +38,7 @@ Zespoły muszą zaprojektować i zaimplementować rozwiązanie odpowiadające na
 - Konsolidacja danych do jednego spójnego formatu **JSON**  +
 - Zachowanie:
   - identyfikowalności źródeł  +
-  - relacji między obiektami  (?)
+  - relacji między obiektami 
 
 ---
 
@@ -74,7 +74,7 @@ Projekt zostanie uznany za kompletny wyłącznie po dostarczeniu wszystkich poni
 - 🔍 **Before / After:** pokazanie transformacji danych  
 - 🛡️ **Test odporności:**  
   - próba uploadu fałszywego pliku (np. `.exe` jako `.jpg`)  +
-  - reakcja systemu na złośliwy content  (?)
+  - reakcja systemu na złośliwy content  ++++
 - 🧩 **Omówienie JSON:** struktura i powiązania  (+)
 
 ---
@@ -122,7 +122,7 @@ Build a prototype of **The Data Refinery** – a secure and intelligent gateway 
 Teams must design and implement a solution addressing the following:
 
 ### 🔍 Validation & Selection  
-- Supported formats: **PDF, TXT, MD, CSV** and **SVG, JPG, PNG**  
+- Supported formats: **PDF, TXT, MD, mn** and **SVG, JPG, PNG**  
 - 🔐 **Input security:**  
   - detect fake file extensions  
   - prevent malicious payloads (e.g. scripts, XSS)  

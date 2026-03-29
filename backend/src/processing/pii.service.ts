@@ -23,7 +23,7 @@ export class PiiService {
         },
         {
             type: "secret",
-            pattern: /\b(sk|pk|api|token|key)[-_][a-zA-Z0-9]{16,}\b/gi,
+            pattern: /\b(sk|pk|api[-_]key|api|token|key)[-_][a-zA-Z0-9]{16,}\b/gi,
         },
         {
             type: "card",
