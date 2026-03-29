@@ -1,202 +1,99 @@
-# 🛠️ Zadanie Pre-eliminacyjne: Hackathon 2026  
+# Skyfi.stack — Data Refinery
+**Version 1.0.0**
 
-## 🚀 Projekt: **The Data Refinery**
+A web application for uploading, sanitizing, and AI-enriching files.
+Supports PDF, TXT, MD, CSV, JPG, PNG, SVG — validates, cleans, redacts PII, and returns enriched metadata via Gemini API.
 
-## 🎯 1. Cel projektu  
-Zbuduj prototyp systemu **The Data Refinery** – bezpiecznego i inteligentnego gatewaya, który przekształca surowe, nieustrukturyzowane dane (📄 dokumenty + 🖼️ grafiki) w ustandaryzowaną, czystą paczkę danych gotową do dalszego wykorzystania.
-
-## ⚙️ 2. Wyzwania techniczne  
-
-Zespoły muszą zaprojektować i zaimplementować rozwiązanie odpowiadające na poniższe wyzwania:
-
-### 🔍 Weryfikacja i selekcja  
-- Obsługiwane formaty: **PDF, TXT, MD, CSV** oraz **SVG, JPG, PNG**   +
-- 🔐 **Bezpieczeństwo wejścia:**  
-  - wykrywanie fałszywych rozszerzeń plików  +
-  - odporność na złośliwe payloady (np. skrypty, XSS)  +
-  - walidacja rzeczywistego typu pliku  +
+**Stack:** NestJS · React · Gemini API · Docker
 
 ---
 
-### 🧼 Transformacja i higiena danych  
+## Getting Started
 
-#### 📝 Moduł tekstowy  
-- Automatyczna ekstrakcja treści + 
-- Usuwanie szumu informacyjnego  +
-- Redakcja danych wrażliwych (PII / sekrety) +
+### Prerequisites
 
-#### 🖼️ Moduł graficzny  
-- Normalizacja parametrów (format, rozmiar, jakość)  +
-- Usuwanie ukrytych metadanych (EXIF itp.) +
-
-#### 🧠 Kontekst  
-- Wzbogacenie danych o warstwę opisową (metadata enrichment) generowaną przez operatora (AI) +
+- Node.js 18+
+- Docker & Docker Compose (for containerized run)
+- Gemini API key — [get one here](https://aistudio.google.com/app/apikey)
+- ![img.png](docs/api.png)
 
 ---
 
-### 🧩 Agregacja (Data Schema)  
-- Konsolidacja danych do jednego spójnego formatu **JSON**  +
-- Zachowanie:
-  - identyfikowalności źródeł  +
-  - relacji między obiektami 
+### Environment Setup
 
----
+> Both backend and frontend require their own `.env` file created from the provided example.
 
-### 🖥️ Panel kontrolny (UI)  
-- Interfejs umożliwiający:  
-  - 🔎 inspekcję wyników  +
-  - ✏️ edycję danych  +
-  - ✅ zatwierdzenie przed eksportem + 
-
-## 🏆 3. Kryteria oceny  
-
-- 🔐 **Bezpieczeństwo i walidacja**  
-  - skuteczność wykrywania manipulacji  +
-  - odporność na ataki (np. XSS, payloady w plikach) +
-
-- 🧼 **Jakość transformacji**  
-  - czy dane wyjściowe są faktycznie „czyste” i użyteczne  +
-
-- 🏗️ **Architektura rozwiązania**  
-  - czytelność kodu  (backend + frontend +-)
-  - obsługa błędów  (backend need to catch ai errors)
-  - jakość integracji API  (frontend +)
-
-## 📦 4. Wymagane elementy zgłoszenia  
-
-Projekt zostanie uznany za kompletny wyłącznie po dostarczeniu wszystkich poniższych elementów:
-
-### 🎥 I. Film demonstracyjny (Screencast)  
-- ⏱️ Maksymalnie **10 minut**  
-
-**Powinien zawierać:**  
-- 🔄 **Pełny flow:** od uploadu pliku do finalnego JSON-a  
-- 🔍 **Before / After:** pokazanie transformacji danych  
-- 🛡️ **Test odporności:**  
-  - próba uploadu fałszywego pliku (np. `.exe` jako `.jpg`)  +
-  - reakcja systemu na złośliwy content  ++++
-- 🧩 **Omówienie JSON:** struktura i powiązania  (+)
-
----
-
-### 📄 II. Dokumentacja API (OpenAPI)  
-- Pełna specyfikacja w standardzie **OpenAPI / Swagger**  +
-
----
-
-### 🧪 III. Dokumentacja techniczna i testy  
-- Architektura systemu (need to write)  
-- Testy jednostkowe  +
-- README z instrukcją  (need to write)
-
-## 🐳 5. Nice to have: Konteneryzacja   ++++++++++++++++++++++++++++++++++++++++++++++++
+**Backend**
 ```bash
-docker-compose up
+cp backend/.env.example backend/.env
+# Then open backend/.env and set your GEMINI_API_KEY
 ```
 
-## 📌 6. Zasady oceny repozytorium (ważne!)
-
-- 📂 **Ocenie podlega wyłącznie gałąź `master`** +
-- 🕒 **Wymagany jest widoczny postęp prac w commitach** +
-  - commity powinny być dodawane na bieżąco w trakcie pracy +
-  - unikać wrzucania całego projektu „na raz” tuż przed końcem +
-- 🔍 Historia repozytorium będzie brana pod uwagę przy ocenie +
-
----
-
-**Powodzenia! 🚀🔥**
-
-
-
-# 🇬🇧 English version
-
-# 🛠️ Pre-qualification Task: Hackathon 2026  
-
-## 🚀 Project: **The Data Refinery**
-
-## 🎯 1. Project Goal  
-Build a prototype of **The Data Refinery** – a secure and intelligent gateway that transforms raw, unstructured data (📄 documents + 🖼️ images) into a clean, standardized data package ready for further processing.
-
-## ⚙️ 2. Technical Challenges  
-
-Teams must design and implement a solution addressing the following:
-
-### 🔍 Validation & Selection  
-- Supported formats: **PDF, TXT, MD, CSV** and **SVG, JPG, PNG**  
-- 🔐 **Input security:**  
-  - detect fake file extensions  
-  - prevent malicious payloads (e.g. scripts, XSS)  
-  - validate actual file types  
-PDF +
-TXT remember about address, and name, and date of birth
-MD +
-CSV +
-SVG +
-JPG+
-- 
-+48790681815
----
-
-### 🧼 Data Transformation & Hygiene  
-
-#### 📝 Text Module  
-- Automatic content extraction  
-- Noise removal  
-- Sensitive data redaction (PII / secrets)
-
-#### 🖼️ Image Module  
-- Format normalization  
-- Metadata removal  
-
-#### 🧠 Context Layer  
-- Enrich data with descriptive metadata  
-
----
-
-### 🧩 Aggregation (Data Schema)  
-- Consolidate all processed data into a unified **JSON** format  
-
----
-
-### 🖥️ Control Panel (UI)  
-- Review, edit, and approve results before export  
-
-## 🏆 3. Evaluation Criteria  
-- Security & validation  
-- Transformation quality  
-- Architecture  
-
-## 📦 4. Submission Requirements  
-
-### 🎥 Demo Video  
-- Max 10 minutes  
-- Full flow + before/after + security test  
-
----
-
-### 📄 API Documentation  
-- OpenAPI / Swagger  
-
----
-
-### 🧪 Technical Docs & Tests  
-- Architecture  
-- Unit tests  
-- README  
-
-## 🐳 5. Nice to Have  
-```bash
-docker-compose up
+```env
+NODE_ENV=local
+APP_PORT=3000
+APP_HOST=0.0.0.0
+CORS_URLS=http://localhost:5173
+GEMINI_API_KEY=your_key_here
 ```
 
-## 📌 6. Repository Evaluation Rules (Important!)
+**Frontend**
+```bash
+cp frontend/.env.example frontend/.env
+```
 
-- 📂 **Only the `master` branch will be evaluated**
-- 🕒 **Visible progress in commits is required**
-  - commits should be pushed regularly during development
-  - avoid submitting the entire project at the last minute
-- 🔍 Repository history will be taken into account during evaluation
+```env
+VITE_API_BASE_URL=http://localhost:3000
+```
 
 ---
 
-**Good luck! 🚀🔥**
+### Run with Docker (recommended)
+
+```bash
+docker-compose up --build
+```
+
+| Service  | URL                        |
+|----------|----------------------------|
+| Frontend | http://localhost            |
+| Backend  | http://localhost:3000       |
+| Swagger  | http://localhost:3000/api/docs |
+
+---
+
+### Run locally (dev)
+
+**Backend**
+```bash
+cd backend
+npm install
+npm run start:dev
+```
+
+**Frontend**
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend runs on `http://localhost:5173`, backend on `http://localhost:3000`.
+
+---
+
+### Run tests
+
+```bash
+cd backend
+npm run test
+```
+
+---
+
+## Possible Improvements
+
+- Replace in-memory storage with **S3 / GCS / Azure Blob** — currently 100% of data is held in RAM and lost on restart.
+- Use **PostgreSQL / MongoDB / Redis** for file metadata; store only the path in DB.
+- Add **authentication** — currently the API is open.
+- Scale PII redaction with additional RegExp patterns or a dedicated NLP service.
