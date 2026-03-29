@@ -1,5 +1,6 @@
-import { BadRequestException, Injectable } from "@nestjs/common";
-import { fileTypeFromBuffer } from "file-type";
+import {BadRequestException, Injectable} from "@nestjs/common";
+import {fileTypeFromBuffer} from "file-type";
+import {FILE_SIZE_LIMIT} from "../../../shared/constants";
 
 interface ValidationResult {
     valid: boolean;
@@ -20,7 +21,7 @@ const ALLOWED_EXTENSIONS = new Map<string, string>([
 
 const TEXT_MIME_TYPES = new Set(["text/plain", "text/markdown", "text/csv", "image/svg+xml"]);
 
-const MAX_SIZE_BYTES = 25 * 1024 * 1024;
+const MAX_SIZE_BYTES = FILE_SIZE_LIMIT;
 
 @Injectable()
 export class ValidationService {
