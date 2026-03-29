@@ -10,7 +10,12 @@ async function bootstrap() {
     app.setGlobalPrefix("api");
     app.use(helmet());
     app.enableCors({
-        origin: process.env.CORS_URLS,
+    origin: [
+        process.env.CORS_URLS,
+        'http://localhost:5173',
+        'http://localhost',
+        'http://localhost:80',
+        ],
     });
 
     app.useGlobalPipes(
