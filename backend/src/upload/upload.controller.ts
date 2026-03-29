@@ -1,27 +1,19 @@
-import { Controller, Post, UploadedFile, UseInterceptors } from "@nestjs/common";
-import { ApiBody, ApiConsumes, ApiOperation } from "@nestjs/swagger";
-import { FileInterceptor } from "@nestjs/platform-express";
-import { memoryStorage } from "multer";
-import { UploadService } from "./upload.service";
+import {Controller, Post, UploadedFile, UseInterceptors} from "@nestjs/common";
+import {ApiBody, ApiConsumes, ApiOperation} from "@nestjs/swagger";
+import {FileInterceptor} from "@nestjs/platform-express";
+import {memoryStorage} from "multer";
+import {UploadService} from "./upload.service";
+import {UploadFileDto} from "./dto/input/upload.dto";
 
 @Controller("upload")
 export class UploadController {
-    constructor(private readonly uploadService: UploadService) {}
+    constructor(private readonly uploadService: UploadService) {
+    }
 
     @Post()
-    @ApiOperation({ summary: "Upload a file" })
+    @ApiOperation({summary: "Upload a file"})
     @ApiConsumes("multipart/form-data")
-    @ApiBody({
-        schema: {
-            type: "object",
-            properties: {
-                file: {
-                    type: "string",
-                    format: "binary",
-                },
-            },
-        },
-    })
+    @ApiBody({type: UploadFileDto})
     @UseInterceptors(
         FileInterceptor("file", {
             storage: memoryStorage(),

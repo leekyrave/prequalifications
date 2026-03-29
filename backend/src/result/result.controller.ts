@@ -1,6 +1,7 @@
 import {Body, Controller, Delete, Get, Param, Patch} from "@nestjs/common";
-import {ResultService} from "./result.service";
+import {ResultService, StoredResult} from "./result.service";
 import {ProcessedFile} from "../processing/processing.service";
+import {EnrichmentResultDto, UpdateResultDto} from "./dto/input/create.result.dto";
 
 @Controller("result")
 export class ResultController {
@@ -8,32 +9,32 @@ export class ResultController {
     }
 
     @Get(':id/export')
-    export(@Param('id') id: string) {
+    async export(@Param('id') id: string): Promise<StoredResult> {
         return this.resultService.findById(id);
     }
 
     @Get()
-    getAll() {
+    async getAll(): Promise<StoredResult[]> {
         return this.resultService.findAll();
     }
 
     @Get(':id')
-    getById(@Param('id') id: string) {
+    async getById(@Param('id') id: string): Promise<StoredResult> {
         return this.resultService.findById(id);
     }
 
     @Patch("approve/:id")
-    approve(@Param("id") id: string) {
+    async approve(@Param("id") id: string): Promise<StoredResult> {
         return this.resultService.approve(id);
     }
 
     @Patch(":id")
-    update(@Param("id") id: string, @Body() dto: Partial<ProcessedFile>) {
+    async update(@Param("id") id: string, @Body() dto: UpdateResultDto): Promise<StoredResult> {
         return this.resultService.update(id, dto);
     }
 
     @Delete(":id")
-    remove(@Param("id") id: string) {
+    async remove(@Param("id") id: string): Promise<{ success: boolean }> {
         return this.resultService.remove(id);
     }
 }
