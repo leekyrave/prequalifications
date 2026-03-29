@@ -1,7 +1,10 @@
 import { Injectable } from "@nestjs/common";
 
 import sharp from "sharp";
-import sanitizeHtml from "sanitize-html";
+import { JSDOM } from "jsdom";
+import DOMPurify from "dompurify";
+
+const purify = DOMPurify(new JSDOM("").window as unknown as Parameters<typeof DOMPurify>[0]);
 
 interface ImageProcessingResult {
     buffer: Buffer;
@@ -52,14 +55,9 @@ export class ImageService {
     private async processSvg(buffer: Buffer): Promise<ImageProcessingResult> {
         const original = buffer.toString("utf-8");
 
-        const sanitized = sanitizeHtml(original, {
-            allowedTags: ["svg", "g", "path", "rect", "circle", "ellipse", "line", "polyline", "polygon", "text", "tspan", "defs", "clipPath", "use", "symbol"],
-            allowedAttributes: {
-                svg: ["xmlns", "viewBox", "width", "height"],
-                "*": ["fill", "stroke", "stroke-width", "cx", "cy", "r", "d", "x", "y", "transform", "class", "id"],
-            },
+        const sanitized = purify.sanitize(original, {
+            USE_PROFILES: { svg: true, svgFilters: true },
         });
-
         return {
             buffer: Buffer.from(sanitized, "utf-8"),
             format: "svg",
