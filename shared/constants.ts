@@ -1,1 +1,1 @@
-export const FILE_SIZE_LIMIT = 25 * 1024 * 1024;
+export const FILE_SIZE_LIMIT = 10 * 1024 * 1024;
