@@ -3,8 +3,8 @@ services:
     image: backend-image
     container_name: backend-hackathon
     build:
-      context: ./backend
-      dockerfile: ../infra/backend/.Dockerfile
+      context: .
+      dockerfile: infra/backend/.Dockerfile
     expose:
       - 3000
     ports:
@@ -15,8 +15,8 @@ services:
     image: frontend-image
     container_name: frontend-hackathon
     build:
-      context: ./frontend
-      dockerfile: ../infra/frontend/.Dockerfile
+      context: .
+      dockerfile: infra/frontend/.Dockerfile
     expose:
       - 80
     ports:
